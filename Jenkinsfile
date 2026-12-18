@@ -13,7 +13,7 @@ pipeline {
 
     environment {
         // REPLACE the value with your exact lowercase Docker Hub username/repository.
-        IMAGE_REPO = 'bhoomika023/campusfix'
+        IMAGE_REPO = 'Khushi29-droif/campusfix'
     }
 
     stages {

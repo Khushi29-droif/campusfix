@@ -24,7 +24,7 @@ BASE_CATEGORIES = ("Wi-Fi", "Classroom", "Laboratory", "Electricity", "Sanitatio
 CATEGORIES = BASE_CATEGORIES  # Compatibility for existing imports.
 PRIORITIES = ("Low", "Medium", "High")
 STATUSES = ("Pending", "In progress", "Resolved")
-GITHUB_URL = "https://api.github.com/repos/Bhoomika023/campusfix/contents/templates/index.html"
+GITHUB_URL = "https://api.github.com/repos/Khushi29-droif/campusfix/contents/templates/index.html"
 SECRET_DIR = Path("/run/campusfix-secrets")
 CONFIG_MARKER = re.compile(r"(?m)^<!-- CAMPUSFIX_CONFIG: ([A-Za-z0-9+/=]+) -->\r?$")
 DEPLOY_LOCK = threading.Lock()

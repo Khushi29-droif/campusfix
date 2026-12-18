@@ -1318,7 +1318,7 @@ function recordCommit(commit) {
   );
 
   $("commit-link").href =
-    "https://github.com/Bhoomika023/campusfix/commit/" +
+    "https://github.com/Khushi29-droif/campusfix/commit/" +
     commit;
 
   $("commit-link").hidden = false;

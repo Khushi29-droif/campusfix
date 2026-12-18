@@ -12,9 +12,8 @@ pipeline {
     }
 
     environment {
-        // REPLACE the value with your exact lowercase Docker Hub username/repository.
-        IMAGE_REPO = 'Khushi29-droif/campusfix'
-    }
+    IMAGE_REPO = 'khushi3103/campusfix'
+}
 
     stages {
         stage('Checkout') {
@@ -39,11 +38,13 @@ pipeline {
             }
         }
 
+        
         stage('Build Image') {
-            steps {
-                bat 'docker build --target runtime --build-arg APP_VERSION=%APP_VERSION% -t %IMAGE_TAG% .'
-            }
-        }
+    steps {
+        bat 'docker build --target runtime --build-arg APP_VERSION=%APP_VERSION% -t %IMAGE_TAG% .'
+    }
+}
+
 
         stage('Smoke Test') {
             steps {
@@ -52,6 +53,9 @@ pipeline {
         }
 
         
+
+
+
 stage('Push to Docker Hub') {
     steps {
         withCredentials([
@@ -62,21 +66,20 @@ stage('Push to Docker Hub') {
             )
         ]) {
             bat '''
-                @echo off
-
                 echo Logging in to Docker Hub...
                 echo %DOCKER_TOKEN%| docker login -u "%DOCKER_USER%" --password-stdin
                 if errorlevel 1 exit /b 1
 
-                echo Pushing Docker image...
+                echo Pushing image: %IMAGE_TAG%
                 docker push "%IMAGE_TAG%"
                 if errorlevel 1 exit /b 1
 
-                echo Docker image pushed successfully.
+                echo Docker image pushed successfully!
             '''
         }
     }
 }
+
 
         stage('Deploy & Verify') {
             steps {
